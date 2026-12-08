@@ -1,24 +1,26 @@
 library(expm)
 library(openxlsx)
 
-tr=c()
+#Simulated Data
+result=c()
+mu1=rep(0,p)-rep(0.25,p) 
+mu2=c(2,0,1,0)-rep(0.25,p)
+mu3=rep(c(0,0.75),p/2)-rep(0.25,p)
+mu4=c(2,-0.8,1,-0.8)-rep(0.25,p)
+sig=(-matrix(0.05,p,p)+diag(0.45,p,p))
+D=sample(c(0,1),500,replace=TRUE,prob=c(0.8,0.2)) #simulated outcome
+clust=sample(c(1,2),500,replace=TRUE,prob=c(0.6,0.4))
+X= mvrnorm(500,mu1,sig)*(clust==1)*(D==0)+mvrnorm(500,mu2,sig)*(clust==2)*(D==0)+mvrnorm(500,mu3,sig)*(clust==1)*(D==1)+mvrnorm(500,mu4,sig)*(clust==2)*(D==1) #continuous markers (n*p data matrix)
+# Automatically determine the number of observations (n) and variables (p)
+n=nrow(X)
+p=ncol(X)
 
 for(KC in 2:6){
-  result=c()
-  
-  # Load data from the current working directory
-  load("pima_age.RData")
-  
-  # Automatically determine the number of observations (n) and variables (p)
-  X=#continuous markers (n*p data matrix)
-  n=nrow(X)
-  p=ncol(X)
   
   Cle=c()
   Clek=c()
   rii=rii2=c()
   
-  D=#outcome
   X2=X
   X2[D==0,]=t(t(X2[D==0,])-colSums(X2[D==0,])/sum(D==0))
   X2[D==1,]=t(t(X2[D==1,])-colSums(X2[D==1,])/sum(D==1))

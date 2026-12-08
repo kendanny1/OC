@@ -152,6 +152,7 @@ for(KCn in 2:6){
     cxx=cbind(cxx,cxt)
     
     lam_max=max(abs(delta))
+    lam_min=min(abs(delta[abs(delta)>1e-6]))
     lam_seq=2^seq(log(lam_max,2)-10,log(lam_max,2),length=11)
     
     for(lambda in lam_seq){

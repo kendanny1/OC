@@ -6,8 +6,7 @@ rm(list=ls())
 # Parameters
 # --------------------------------------------------
 
-# Set the number of unlabeled observations.
-nu=0L
+
 
 # Set the number of clusters.
 KCe=4
@@ -19,7 +18,7 @@ KCe=4
 
 # Define the Epanechnikov kernel function.
 K=function(u){
-  out=0.75*(1-u^2)*(abs(u)<=1)
+  out=15/16*(1-u^2)^2*(abs(u)<=1)
   return(out)
 }
 
@@ -75,8 +74,7 @@ t2=function(x){
 load(paste("nonzero_hsep_",KCe/2,".RData",sep=""))
 
 # Determine the sample size and number of attributes from the loaded data.
-nl=nrow(df) # Number of labeled observations
-nd=nl+nu    # Total number of observations
+nl=nrow(df) # Number of observations
 p=ncol(df)  # Number of attributes
 
 KCe=4
@@ -269,7 +267,7 @@ for(i in 1:KCe){  # Calculate the distance for each cluster.
 }
 
 # Initialize the pseudo-likelihood matrix.
-pp=matrix(0,nd,KCe)
+pp=matrix(0,nl,KCe)
 
 # Calculate the pseudo-likelihood for each observation and cluster.
 for (i in 1:KCe){
@@ -819,7 +817,7 @@ while (sum(Cl==Clee)<nl) {
   }
   
   # Initialize the pseudo-likelihood matrix.
-  pp=matrix(0,nd,KCe)
+  pp=matrix(0,nl,KCe)
   
   # Calculate the pseudo-likelihood for each observation and cluster.
   for (i in 1:KCe){

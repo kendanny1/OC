@@ -123,7 +123,7 @@ for(KCnn in 2:6){
       }
       
       for(i in 1:n) beta=c(beta,bgamma[1:p, cxp[i]])
-      for(i in 1:n) beta=c(beta,bgamma[(p+1):(2*p), cxt[i]]-bgamma[1:p, cxp[i]])
+      for(i in 1:n) beta=c(beta,bgamma[(p+1):(2*p), cxp[i]]-bgamma[1:p, cxp[i]])
       
       # Calculate the residual matrix and the objective function
       XXX=X2-A1%*%beta
