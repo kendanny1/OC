@@ -74,16 +74,16 @@ t2=function(x){
 load(paste("nonzero_hsep_",KCe/2,".RData",sep=""))
 
 # Determine the sample size and number of attributes from the loaded data.
-nl=nrow(df) # Number of observations
-p=ncol(df)  # Number of attributes
+X=X_2
+nl=nrow(X) # Number of observations
+p=ncol(X)  # Number of attributes
 
-KCe=4
+KCe=4 # 2*number of clusters
 
 # Initialize the cluster labels using the previous clustering results.
 Cl=cxse[1,]+D*KCe/2
 
-# Standardize the feature matrix.
-Xl=as.matrix(scale(df))
+Xl=X
 
 
 # --------------------------------------------------
@@ -313,8 +313,7 @@ while (sum(Cl==Clee)<nl) {
   # Update the cluster labels.
   Cl=Clee
   
-  # Standardize the feature matrix.
-  Xl=as.matrix(scale(df))
+  Xl=X_2
   
   # Combine the data and updated cluster labels.
   D2=cbind(Xl,Cl)
@@ -851,17 +850,6 @@ while (sum(Cl==Clee)<nl) {
   # Stop the outer iteration after 20 iterations.
   if(l1c>=20) break
 }
-
-
-# --------------------------------------------------
-# Final calculation and output
-# --------------------------------------------------
-
-# Construct the sequence of integration points.
-r_seq=seq(0,((max(Y)+1)^(p/2)-1)^(2/p),length=5000)
-
-# Calculate the final integral-based quantity.
-A=sum(r_seq^(p+1)*g_hat0(r_seq^2)*2*pi^(p/2)/gamma(p/2)*((max(Y)+1)^(p/2)-1)^(2/p)/5000/p)
 
 # Save the complete R workspace in the current working directory.
 save.image("dependent_2.RData")

@@ -11,6 +11,7 @@ sig=(-matrix(0.05,p,p)+diag(0.45,p,p))
 D=sample(c(0,1),500,replace=TRUE,prob=c(0.8,0.2)) #simulated outcome
 clust=sample(c(1,2),500,replace=TRUE,prob=c(0.6,0.4))
 X= mvrnorm(500,mu1,sig)*(clust==1)*(D==0)+mvrnorm(500,mu2,sig)*(clust==2)*(D==0)+mvrnorm(500,mu3,sig)*(clust==1)*(D==1)+mvrnorm(500,mu4,sig)*(clust==2)*(D==1) #continuous markers (n*p data matrix)
+X_2=X
 # Automatically determine the number of observations (n) and variables (p)
 n=nrow(X)
 p=ncol(X)
@@ -162,5 +163,5 @@ for(KC in 2:6){
   Clek=c(Clek,cx2)
   
   # Save the workspace to the current working directory
-  save.image(paste("km_",KC,".RData",sep=""),version = 2)
+  save.image(paste("IMR_",KC,".RData",sep=""),version = 2)
 }

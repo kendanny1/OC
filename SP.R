@@ -32,23 +32,19 @@ rows2=function(x){
 
 for(KCn in 2:6){
   for(KC in KCn:6){
+    X=X_2
     go=c()
     gn=c()
     risp2=c()
     wm=c()
     
     # Load the corresponding clustering results from the current working directory
-    load(paste("km_",KC,".RData",sep=""))
-    
-    # Automatically determine the number of observations (n) and variables (p)
-    X=#Markers
-    D=#outcome
-    n=nrow(X)
-    p=ncol(X)
+    load(paste("IMR_",KC,".RData",sep=""))
     
     Cm=matrix(0,n,n*p)
     c_1210=gamma_1210=MSEkmsp_1210=MSEhesp_1210=MSEkmsig_1210=MSEhesig_1210=MSEgw_1210=c()
     
+    #Construct M1, M2, and M3 in the algorithm
     A1=cbind(diag(n*p),bdiag(lapply(D, function(x) (x == 1) * diag(p))))
     A2=kronecker(diag(2),kronecker(kronecker(diag(n),rep(1,KCn)),diag(p)))
     A3=kronecker(diag(2),kronecker(rep(1,n),diag(KCn*p)))
@@ -89,7 +85,7 @@ for(KCn in 2:6){
     
     # Merge KC clusters into KCn clusters
     if(KCn<KC){
-      X=#markers
+      X=X_2
       X[D==0,]=t(t(X[D==0,])-colSums(X[D==0,])/sum(D==0))
       X[D==1,]=t(t(X[D==1,])-colSums(X[D==1,])/sum(D==1))
       
@@ -111,7 +107,7 @@ for(KCn in 2:6){
     
     beta=gamma=c()
     kappa=1
-    X=#markers %*%invCsig
+    X=X_2 %*%invCsig
     
     # Recalculate bgamma (cluster-specific mean vectors)
     bgamma <- matrix(0, 2*p, KCn)
@@ -153,7 +149,7 @@ for(KCn in 2:6){
     
     lam_max=max(abs(delta))
     lam_min=min(abs(delta[abs(delta)>1e-6]))
-    lam_seq=2^seq(log(lam_max,2)-10,log(lam_max,2),length=11)
+    lam_seq=seq(lam_min,lam_max,length=11)
     
     for(lambda in lam_seq){
       cxn=cxt
@@ -352,7 +348,6 @@ for(KCn in 2:6){
     cxp=cxx[,which.min(SS)]
     c_1210=rbind(c_1210,cxp)
     
-    rm(Xlg)
     
     # Save the workspace to the current working directory
     save.image(paste("nonzero_sep_",KC,"_",KCn,".RData",sep=""),version = 2)

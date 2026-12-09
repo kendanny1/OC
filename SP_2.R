@@ -33,11 +33,9 @@ for(KCnn in 2:6){
       # Load the result file from the current working directory
       load(paste("nonzero_sep_",KC1,"_",KCnn,".RData",sep=""))
       
-      # Automatically determine the number of observations and variables
-      n=nrow(df)
-      p=ncol(df)
+
       
-      X=scale(as.matrix(df))
+      X=X_2
       Csig3 <- matrix(0, p, p)
       bgamma <- matrix(0, 2*p, KCnn)
       
